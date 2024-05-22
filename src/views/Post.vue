@@ -3,10 +3,13 @@
     <template #header>
       <PageHeader bg-image="/img/post-bg.jpg">
         <template #header>
-          Man must explore, and this is exploration at its greatest
+          #{{ postId }} Man must explore, and this is exploration at its greatest
         </template>
         <template #subheader>
-          Problems look mighty small from 150 miles up
+          <div @click="showComments">
+            Problems look mighty small from 150 miles up
+            <router-view></router-view>
+          </div>
         </template>
       </PageHeader>
     </template>
@@ -93,12 +96,8 @@
                 finger it would crumble and fall apart. Seeing this has to
                 change a man.
               </p>
-
-              <a href="#">
-                <img class="img-fluid" src="img/post-sample-image.jpg" alt="" />
-              </a>
               <span class="caption text-muted"
-                >To go places and do things that have never been done before –
+              >To go places and do things that have never been done before –
                 that’s what living is all about.</span
               >
 
@@ -119,7 +118,7 @@
                 Placeholder text by
                 <a href="http://spaceipsum.com/">Space Ipsum</a>. Photographs by
                 <a href="https://www.flickr.com/photos/nasacommons/"
-                  >NASA on The Commons</a
+                >NASA on The Commons</a
                 >.
               </p>
             </div>
@@ -133,4 +132,21 @@
 <script setup>
 import PageTemplate from "./general/PageTemplate.vue";
 import PageHeader from "./general/PageHeader.vue";
+import { useRouter, useRoute, onBeforeRouteUpdate } from "vue-router";
+import { onBeforeMount, watch } from "vue";
+
+const router = useRouter()
+
+const props = defineProps(['postId'])
+
+onBeforeMount(() => console.log('mounted'))
+
+function showComments() {
+  router.push({
+    name: 'post.comment', params: {
+      postId: props.postId,
+      commentId: 'c3'
+    }
+  })
+}
 </script>

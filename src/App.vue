@@ -1,9 +1,21 @@
 <template>
   <Navigation></Navigation>
-  <Home></Home>
+  <router-view></router-view>
 </template>
+
+<style>
+.router-link-active {
+  text-decoration: underline;
+}
+.router-link-active:hover {
+  text-decoration: underline;
+}
+
+.router-link-exact-active {
+  color: red !important;
+}
+</style>
 
 <script setup>
 import Navigation from "./views/general/Navigation.vue";
-import Home from "./views/Home.vue";
 </script>
