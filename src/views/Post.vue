@@ -3,6 +3,7 @@
     <template #header>
       <PageHeader bg-image="/img/post-bg.jpg">
         <template #header>
+          {{ postId }}
           Man must explore, and this is exploration at its greatest
         </template>
         <template #subheader>
@@ -13,7 +14,8 @@
 
     <template #main>
       <article>
-        <div class="container">
+        <router-view></router-view>
+        <div class="container" @click="goToComment">
           <div class="row">
             <div class="col-lg-8 col-md-10 mx-auto">
               <p>
@@ -133,4 +135,24 @@
 <script setup>
 import PageTemplate from "./general/PageTemplate.vue";
 import PageHeader from "./general/PageHeader.vue";
+import { useRoute, useRouter } from "vue-router";
+import { computed, onBeforeMount, ref, watch } from "vue";
+
+const route = useRoute()
+
+const props = defineProps(['postId'])
+
+const router = useRouter()
+
+function goToComment() {
+  router.push({ name: 'comment', params: { postId: props.postId.value, commentId: '888' } })
+}
+
+onBeforeMount(() => {
+  console.log('loading post ', props.postId.value);
+})
+
+watch(route, () => {
+  console.log('loading post ', props.postId.value)
+})
 </script>

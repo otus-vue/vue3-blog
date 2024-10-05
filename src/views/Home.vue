@@ -1,8 +1,8 @@
 <template>
   <PageTemplate>
     <template #header>
-      <PageHeader bg-image="/img/home-bg.jpg">
-        <template #header> Clean Blog </template>
+      <PageHeader bg-image="/img/home-bg.jpg" @click="goToAbout">
+        <template #header> {{ header }}<br> Clean Blog </template>
         <template #subheader> A Blog Theme by Start Bootstrap </template>
       </PageHeader>
     </template>
@@ -89,4 +89,15 @@
 <script setup>
 import PageTemplate from "./general/PageTemplate.vue";
 import PageHeader from "./general/PageHeader.vue";
+import { useRoute, useRouter, onBeforeRouteLeave } from "vue-router";
+
+const route = useRoute()
+
+const props = defineProps(['header'])
+
+console.log(`route`, route)
+
+// onBeforeRouteLeave(() => {
+//   return '/posts/1/comment/2';//{ name: 'comment', params: { postId: '1', commentId: '2' } };
+// })
 </script>

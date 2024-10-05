@@ -1,5 +1,5 @@
 <template>
-  <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
+  <nav style="position: fixed; top: 0; background: #000;" class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
     <div class="container">
       <a class="navbar-brand" href="#">Start Bootstrap</a>
       <button
@@ -17,13 +17,16 @@
       <div class="collapse navbar-collapse" id="navbarResponsive">
         <ul class="navbar-nav ml-auto">
           <li class="nav-item">
-            <a class="nav-link" href="#">Home</a>
+            <router-link class="nav-link" :to="{ name: 'home' }">Home</router-link>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#">About</a>
+            <router-link :to="{ name: 'about' }" class="nav-link">About</router-link>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#">Sample Post</a>
+            <router-link :to="{ name: 'post', params: { postId: 123 } }"
+                         class="nav-link">
+              Sample Post
+            </router-link>
           </li>
           <li class="nav-item">
             <a class="nav-link" href="#">Contact</a>
@@ -34,7 +37,14 @@
   </nav>
 </template>
 
-<style lang="scss" scoped></style>
+<style scoped>
+.router-link-active {
+  color: blue !important;
+}
+.router-link-exact-active {
+  color: red !important;
+}
+</style>
 
 <script>
 export default {};
