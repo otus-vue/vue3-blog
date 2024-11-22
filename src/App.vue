@@ -1,9 +1,24 @@
 <template>
-  <Navigation></Navigation>
-  <Home></Home>
+  <Navigation ></Navigation>
+  <router-view name="sidebar" />
+  <router-view name="default" />
 </template>
 
 <script setup>
 import Navigation from "./views/general/Navigation.vue";
-import Home from "./views/Home.vue";
 </script>
+
+<style>
+.router-link-active {
+  color: blue !important;
+}
+.router-link-exact-active {
+  color: red !important;
+}
+
+.navbar {
+  position: fixed !important;
+  top: 0 !important;
+  background: black !important;
+}
+</style>

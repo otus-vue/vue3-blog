@@ -1,5 +1,4 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import Home from '../views/Home.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -7,7 +6,19 @@ const router = createRouter({
     {
       path: '/',
       name: 'home',
-      component: Home
+      component: () => import('../views/Home.vue'),
+      alias: '/new_home'
+    },
+    {
+      path: '/h',
+      redirect: { name: 'home' },
+      beforeEnter: (to, from, next) => {
+
+      }
+    },
+    {
+      path: '/a',
+      redirect: { name: 'about' },
     },
     {
       path: '/about',
@@ -16,8 +27,35 @@ const router = createRouter({
       // this generates a separate chunk (About.[hash].js) for this route
       // which is lazy-loaded when the route is visited.
       component: () => import('../views/About.vue')
+    },
+    {
+      path: '/posts/:postId',
+      name: 'post',
+      props: true,
+      component: () => import('../views/Post.vue'),
+      children: [
+        {
+          // /posts/:postId/comments/:commentId
+          path: 'comments/:commentId',
+          name: 'comment',
+          props: true,
+          component: () => import('../views/MyComment.vue')
+        }
+      ]
     }
-  ]
+  ],
+  scrollBehavior: () => ({ top: 0 }),
+})
+
+router.beforeEach((to, from, next) => {
+  return next()
+  // const jwt = null
+  //
+  // if (!jwt && to.name !== 'home'){
+  //   return next({ name: 'home' })
+  // }
+  //
+  // return next()
 })
 
 export default router

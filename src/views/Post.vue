@@ -3,10 +3,14 @@
     <template #header>
       <PageHeader bg-image="/img/post-bg.jpg">
         <template #header>
+          #{{ postId }}
           Man must explore, and this is exploration at its greatest
         </template>
         <template #subheader>
+          <span @click="goToNewPost">
           Problems look mighty small from 150 miles up
+            </span>
+          <router-view></router-view>
         </template>
       </PageHeader>
     </template>
@@ -94,9 +98,6 @@
                 change a man.
               </p>
 
-              <a href="#">
-                <img class="img-fluid" src="img/post-sample-image.jpg" alt="" />
-              </a>
               <span class="caption text-muted"
                 >To go places and do things that have never been done before –
                 that’s what living is all about.</span
@@ -133,4 +134,25 @@
 <script setup>
 import PageTemplate from "./general/PageTemplate.vue";
 import PageHeader from "./general/PageHeader.vue";
+import { onBeforeRouteUpdate, useRoute, useRouter } from "vue-router";
+import { computed, onMounted, ref, watch } from "vue";
+
+defineProps(['postId'])
+
+const router = useRouter()
+
+
+onMounted(() => {
+  console.log(`'onMounted'`, 'onMounted')
+})
+
+onBeforeRouteUpdate((to, from, next) => {
+  console.log(`new route = to.params.postId`, to.params.postId)
+
+  next()
+})
+
+function goToNewPost() {
+  router.push({ name: 'post', params: { postId: 999 } })
+}
 </script>
