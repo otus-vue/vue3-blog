@@ -1,7 +1,10 @@
 <template>
   <PageTemplate>
     <template #header>
-      <PageHeader bg-image="/img/home-bg.jpg">
+      <PageHeader
+        bg-image="/img/home-bg.jpg"
+        @click="goToAbout"
+      >
         <template #header> Clean Blog </template>
         <template #subheader> A Blog Theme by Start Bootstrap </template>
       </PageHeader>
@@ -75,7 +78,9 @@
             <hr />
             <!-- Pager -->
             <div class="clearfix">
-              <a class="btn btn-primary float-right" href="#"
+              <a
+                class="btn btn-primary float-right"
+                href="#"
                 >Older Posts &rarr;</a
               >
             </div>
@@ -87,6 +92,15 @@
 </template>
 
 <script setup>
-import PageTemplate from "./general/PageTemplate.vue";
-import PageHeader from "./general/PageHeader.vue";
+import PageTemplate from './general/PageTemplate.vue'
+import PageHeader from './general/PageHeader.vue'
+import { onBeforeRouteLeave, useRouter } from 'vue-router'
+
+const router = useRouter()
+
+onBeforeRouteLeave(() => console.log('leaving home'))
+
+function goToAbout() {
+  router.push({ name: 'about' })
+}
 </script>

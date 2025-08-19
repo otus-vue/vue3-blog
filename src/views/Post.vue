@@ -3,10 +3,14 @@
     <template #header>
       <PageHeader bg-image="/img/post-bg.jpg">
         <template #header>
-          Man must explore, and this is exploration at its greatest
+          #{{ postId }} Man must explore, and this is exploration at its
+          greatest
         </template>
         <template #subheader>
-          Problems look mighty small from 150 miles up
+          <span @click="goToComment"
+            >Problems look mighty small from 150 miles up</span
+          >
+          <router-view />
         </template>
       </PageHeader>
     </template>
@@ -94,9 +98,6 @@
                 change a man.
               </p>
 
-              <a href="#">
-                <img class="img-fluid" src="img/post-sample-image.jpg" alt="" />
-              </a>
               <span class="caption text-muted"
                 >To go places and do things that have never been done before –
                 that’s what living is all about.</span
@@ -131,6 +132,24 @@
 </template>
 
 <script setup>
-import PageTemplate from "./general/PageTemplate.vue";
-import PageHeader from "./general/PageHeader.vue";
+import PageTemplate from './general/PageTemplate.vue'
+import PageHeader from './general/PageHeader.vue'
+import { useRoute, useRouter } from 'vue-router'
+import { computed, onMounted, ref, watch } from 'vue'
+
+const route = useRoute()
+const router = useRouter()
+
+const postId = computed(() => route.params.postId)
+
+watch(route, (newRoute, oldRoute) => {
+  console.log('route has changed')
+})
+
+function goToComment() {
+  router.push({
+    name: 'post.comment',
+    params: { postId: 999, commentId: 'c_123' },
+  })
+}
 </script>

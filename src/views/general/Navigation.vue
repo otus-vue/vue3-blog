@@ -1,7 +1,14 @@
 <template>
-  <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
+  <nav
+    class="navbar navbar-expand-lg navbar-light fixed-top"
+    id="mainNav"
+  >
     <div class="container">
-      <a class="navbar-brand" href="#">Start Bootstrap</a>
+      <a
+        class="navbar-brand"
+        href="#"
+        >Start Bootstrap</a
+      >
       <button
         class="navbar-toggler navbar-toggler-right"
         type="button"
@@ -14,19 +21,38 @@
         Menu
         <i class="fas fa-bars"></i>
       </button>
-      <div class="collapse navbar-collapse" id="navbarResponsive">
+      <div
+        class="collapse navbar-collapse"
+        id="navbarResponsive"
+      >
         <ul class="navbar-nav ml-auto">
           <li class="nav-item">
-            <a class="nav-link" href="#">Home</a>
+            <router-link
+              class="nav-link"
+              :to="{ name: 'home' }"
+              >Home</router-link
+            >
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#">About</a>
+            <router-link
+              class="nav-link"
+              :to="{ name: 'about' }"
+              >About</router-link
+            >
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#">Sample Post</a>
+            <router-link
+              class="nav-link"
+              :to="{ name: 'post', params: { postId: '111' } }"
+              >Sample Post</router-link
+            >
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#">Contact</a>
+            <a
+              class="nav-link"
+              href="#"
+              >Contact</a
+            >
           </li>
         </ul>
       </div>
@@ -34,8 +60,13 @@
   </nav>
 </template>
 
-<style lang="scss" scoped></style>
+<style>
+nav {
+  position: fixed !important;
+  background: black !important;
+}
+</style>
 
 <script>
-export default {};
+export default {}
 </script>
